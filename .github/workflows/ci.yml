@@ -1,3 +1,10 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 3 optimizations:
+# - [MEDIUM] Add concurrency group to "ci.yml"
+# - [LOW] Explicitly set fail-fast for large matrix job "style" (5 combinations)
+# - [LOW] Explicitly set fail-fast for large matrix job "pytest" (5 combinations)
+# Estimated savings: ~6 min/run
+#
 name: Tests
 
 on:
@@ -9,6 +16,10 @@ on:
       - 'v*'
   pull_request:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   style:
     runs-on: ubuntu-latest

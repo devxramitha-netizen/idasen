@@ -20,7 +20,13 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - run: uv sync --all-extras --dev
+      - name: Cache uv dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: ${{ runner.os }}-uv-${{ hashFiles('uv.lock') }}-${{ matrix.python-version }}
+          restore-keys: |
+            ${{ runner.os }}-uv-${{ hashFiles('uv.lock') }}-n      - run: uv sync --all-extras --dev
       - run: uv run ruff check
       - run: uv run ruff format --check
       - run: uv run mypy idasen tests
@@ -32,7 +38,13 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.12"
-      - run: uv sync --all-extras --dev
+      - name: Cache uv dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: ${{ runner.os }}-uv-${{ hashFiles('uv.lock') }}-3.12
+          restore-keys: |
+            ${{ runner.os }}-uv-${{ hashFiles('uv.lock') }}-n      - run: uv sync --all-extras --dev
       - name: Install bluetooth
         run: |
             sudo apt update
@@ -67,7 +79,13 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - run: uv sync --all-extras --dev
+      - name: Cache uv dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: ${{ runner.os }}-uv-${{ hashFiles('uv.lock') }}-${{ matrix.python-version }}
+          restore-keys: |
+            ${{ runner.os }}-uv-${{ hashFiles('uv.lock') }}-n      - run: uv sync --all-extras --dev
       - name: Install bluetooth
         run: |
             sudo apt update
@@ -90,7 +108,13 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.12"
-      - run: uv sync --all-extras --dev
+      - name: Cache uv dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: ${{ runner.os }}-uv-${{ hashFiles('uv.lock') }}-3.12
+          restore-keys: |
+            ${{ runner.os }}-uv-${{ hashFiles('uv.lock') }}-n      - run: uv sync --all-extras --dev
       - name: Finished
         run: uv run coveralls --finish --service=github
         env:
@@ -109,6 +133,12 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.12"
-      - run: uv sync --all-extras --dev
+      - name: Cache uv dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/uv
+          key: ${{ runner.os }}-uv-${{ hashFiles('uv.lock') }}-3.12
+          restore-keys: |
+            ${{ runner.os }}-uv-${{ hashFiles('uv.lock') }}-n      - run: uv sync --all-extras --dev
       - run: uv build
       - run: uv publish --trusted-publishing always
